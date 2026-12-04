@@ -187,7 +187,7 @@
 
     .products-header {
       text-align: center;
-      margin-bottom: 2.75rem;
+      margin-bottom: 2rem;
     }
 
     .products-title {
@@ -214,6 +214,84 @@
       flex: 1;
       height: 1px;
       background: linear-gradient(90deg, transparent, var(--pink-mid), transparent);
+    }
+
+    /* Category Filter Buttons */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .filter-btn {
+      appearance: none;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 0.62rem 1.55rem;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 6px 18px rgba(139, 63, 90, 0.05);
+      transition:
+        background 0.28s ease,
+        color 0.28s ease,
+        border-color 0.28s ease,
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.28s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--rose-deep);
+      border-color: var(--border-rose);
+      background: var(--bg-surface-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(139, 63, 90, 0.1);
+    }
+
+    .filter-btn:focus-visible {
+      outline: 2px solid var(--rose-accent);
+      outline-offset: 3px;
+    }
+
+    .filter-btn.is-active {
+      color: #ffffff;
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--rose-accent) 0%, var(--rose-deep) 100%);
+      box-shadow: 0 10px 24px rgba(139, 63, 90, 0.22);
+    }
+
+    .filter-btn.is-active:hover {
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    @keyframes cardReveal {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .product-card.is-hidden {
+      display: none;
+    }
+
+    .product-card.is-revealing {
+      animation: cardReveal 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
 
     .product-grid {
@@ -405,10 +483,12 @@
       .lily-bg--top-right,
       .lily-bg--bottom-left,
       .header-inner,
-      .products-section {
+      .products-section,
+      .product-card.is-revealing {
         animation: none;
       }
 
+      .filter-btn,
       .product-card,
       .product-image,
       .product-image::before,
@@ -419,6 +499,7 @@
         transition: none;
       }
 
+      .filter-btn:hover,
       .product-card:hover {
         transform: none;
       }
@@ -644,8 +725,14 @@
         </div>
       </div>
 
+      <div class="filter-bar" role="group" aria-label="Filter products by category">
+        <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="lips" aria-pressed="false">Lips</button>
+        <button type="button" class="filter-btn" data-filter="face" aria-pressed="false">Face</button>
+      </div>
+
       <div class="product-grid">
-        <article class="product-card">
+        <article class="product-card" data-category="lips">
           <div class="product-image" role="img" aria-label="Velvet Lip Gloss image placeholder">
             <svg viewBox="-85 -85 170 170" aria-hidden="true">
               <use href="#lily-icon" />
@@ -655,7 +742,7 @@
           <p class="product-price">$24</p>
         </article>
 
-        <article class="product-card">
+        <article class="product-card" data-category="face">
           <div class="product-image" role="img" aria-label="Silk Liquid Blush image placeholder">
             <svg viewBox="-85 -85 170 170" aria-hidden="true">
               <use href="#lily-icon" />
@@ -665,7 +752,7 @@
           <p class="product-price">$28</p>
         </article>
 
-        <article class="product-card">
+        <article class="product-card" data-category="face">
           <div class="product-image" role="img" aria-label="Dewy Skin Tint image placeholder">
             <svg viewBox="-85 -85 170 170" aria-hidden="true">
               <use href="#lily-icon" />
@@ -675,7 +762,7 @@
           <p class="product-price">$36</p>
         </article>
 
-        <article class="product-card">
+        <article class="product-card" data-category="lips">
           <div class="product-image" role="img" aria-label="Satin Lip Liner image placeholder">
             <svg viewBox="-85 -85 170 170" aria-hidden="true">
               <use href="#lily-icon" />
@@ -685,7 +772,7 @@
           <p class="product-price">$18</p>
         </article>
 
-        <article class="product-card">
+        <article class="product-card" data-category="face">
           <div class="product-image" role="img" aria-label="Luminous Highlighter image placeholder">
             <svg viewBox="-85 -85 170 170" aria-hidden="true">
               <use href="#lily-icon" />
@@ -695,7 +782,7 @@
           <p class="product-price">$32</p>
         </article>
 
-        <article class="product-card">
+        <article class="product-card" data-category="face">
           <div class="product-image" role="img" aria-label="Rosewater Setting Mist image placeholder">
             <svg viewBox="-85 -85 170 170" aria-hidden="true">
               <use href="#lily-icon" />
@@ -711,5 +798,34 @@
   <footer class="site-footer">
     &copy; 2026 Mar Beauty. All rights reserved.
   </footer>
+
+  <script>
+    (() => {
+      const buttons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.product-card');
+
+      buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const selected = button.dataset.filter;
+
+          buttons.forEach((btn) => {
+            const isActive = btn === button;
+            btn.classList.toggle('is-active', isActive);
+            btn.setAttribute('aria-pressed', String(isActive));
+          });
+
+          cards.forEach((card) => {
+            const matches = selected === 'all' || card.dataset.category === selected;
+            card.classList.toggle('is-hidden', !matches);
+            card.classList.remove('is-revealing');
+            if (matches) {
+              void card.offsetWidth;
+              card.classList.add('is-revealing');
+            }
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
