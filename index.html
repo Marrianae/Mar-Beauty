@@ -175,9 +175,9 @@
       z-index: 1;
       flex: 1;
       width: 100%;
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 3.75rem 1.5rem 5rem;
+      padding: clamp(2.25rem, 5vw, 4.5rem) clamp(1.1rem, 4vw, 2.5rem) clamp(3.25rem, 6.5vw, 5.5rem);
     }
 
     .products-section {
@@ -187,13 +187,13 @@
 
     .products-header {
       text-align: center;
-      margin-bottom: 2rem;
+      margin-bottom: clamp(1.35rem, 3vw, 2.15rem);
     }
 
     .products-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 400;
-      font-size: clamp(1.9rem, 4vw, 2.65rem);
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
       letter-spacing: 0.06em;
       color: var(--ink-primary);
       margin-bottom: 0.85rem;
@@ -222,8 +222,8 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 0.75rem;
-      margin-bottom: 2.5rem;
+      gap: 0.7rem;
+      margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
     }
 
     .filter-btn {
@@ -297,7 +297,7 @@
     .product-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 2rem;
+      gap: clamp(1.35rem, 2.5vw, 2.25rem);
     }
 
     .product-card {
@@ -305,7 +305,7 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-soft);
       border-radius: 24px;
-      padding: 1.1rem 1.1rem 1.55rem;
+      padding: clamp(0.95rem, 1.4vw, 1.15rem) clamp(0.95rem, 1.4vw, 1.15rem) clamp(1.35rem, 2vw, 1.6rem);
       box-shadow: var(--shadow-soft);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -466,17 +466,45 @@
       color: var(--rose-deep);
     }
 
-    /* Footer */
+    /* Minimal Pink Footer */
     .site-footer {
       position: relative;
       z-index: 2;
-      padding: 1.75rem 1.5rem 2.25rem;
+      width: 100%;
+      margin-top: auto;
+      padding: clamp(1.65rem, 3vw, 2.25rem) clamp(1.1rem, 4vw, 2rem);
       text-align: center;
+      border-top: 1px solid rgba(192, 107, 136, 0.24);
+      background: linear-gradient(
+        180deg,
+        rgba(252, 232, 240, 0.86) 0%,
+        rgba(247, 217, 229, 0.94) 100%
+      );
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+    }
+
+    .footer-lily {
+      width: 22px;
+      height: 22px;
+      opacity: 0.72;
+    }
+
+    .footer-copy {
       font-size: 0.82rem;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      border-top: 1px solid var(--border-soft);
-      background: rgba(255, 248, 250, 0.55);
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: var(--rose-deep);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -509,16 +537,33 @@
       }
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 960px) {
       .product-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 760px;
+        margin: 0 auto;
         gap: 1.5rem;
       }
     }
 
-    @media (max-width: 540px) {
+    @media (max-width: 600px) {
+      .lily-bg--top-right {
+        width: 185px;
+        opacity: 0.3;
+      }
+
+      .lily-bg--bottom-left {
+        width: 170px;
+        opacity: 0.26;
+      }
+
       .site-header {
-        padding: 1.75rem 1rem 1.5rem;
+        padding: 1.75rem 1rem 1.45rem;
+      }
+
+      .brand-emblem {
+        width: 36px;
+        height: 36px;
       }
 
       .brand-name {
@@ -529,13 +574,50 @@
         letter-spacing: 0.12em;
       }
 
-      .site-main {
-        padding: 2.5rem 1.15rem 3.5rem;
+      .filter-bar {
+        gap: 0.55rem;
+      }
+
+      .filter-btn {
+        min-height: 40px;
+        padding: 0.55rem 1.25rem;
+        font-size: 0.78rem;
       }
 
       .product-grid {
         grid-template-columns: 1fr;
+        max-width: 390px;
         gap: 1.35rem;
+      }
+
+      .product-card {
+        border-radius: 20px;
+      }
+
+      .product-image {
+        aspect-ratio: 4 / 4.5;
+        margin-bottom: 1.05rem;
+      }
+
+      .product-name {
+        font-size: 1.32rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .site-main {
+        padding-left: 0.9rem;
+        padding-right: 0.9rem;
+      }
+
+      .filter-btn {
+        padding: 0.52rem 1.05rem;
+        letter-spacing: 0.1em;
+      }
+
+      .footer-copy {
+        font-size: 0.76rem;
+        letter-spacing: 0.06em;
       }
     }
   </style>
@@ -796,7 +878,12 @@
   </main>
 
   <footer class="site-footer">
-    &copy; 2026 Mar Beauty. All rights reserved.
+    <div class="footer-inner">
+      <svg class="footer-lily" viewBox="-90 -90 180 180" aria-hidden="true">
+        <use href="#lily-blossom" />
+      </svg>
+      <p class="footer-copy">&copy; 2026 Mar Beauty. All rights reserved.</p>
+    </div>
   </footer>
 
   <script>
