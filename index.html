@@ -154,82 +154,34 @@
       color: var(--ink-muted);
     }
 
-    /* Main Welcome Canvas (no products yet) */
+    /* Main Content & Product Grid */
     .site-main {
       position: relative;
       z-index: 1;
       flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4.5rem 1.5rem 5rem;
-    }
-
-    .welcome-card {
-      position: relative;
       width: 100%;
-      max-width: 680px;
-      padding: clamp(2.5rem, 6vw, 4.25rem) clamp(1.75rem, 5vw, 3.5rem);
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 3.75rem 1.5rem 5rem;
+    }
+
+    .products-section {
+      width: 100%;
+      animation: fadeUp 0.9s ease-out 0.1s both;
+    }
+
+    .products-header {
       text-align: center;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-soft);
-      border-radius: 28px;
-      box-shadow: var(--shadow-soft);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      animation: fadeUp 0.95s ease-out 0.12s both;
-      overflow: hidden;
+      margin-bottom: 2.75rem;
     }
 
-    .welcome-card::before {
-      content: "";
-      position: absolute;
-      inset: 10px;
-      border-radius: 20px;
-      border: 1px solid rgba(230, 168, 188, 0.25);
-      pointer-events: none;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--rose-accent);
-      margin-bottom: 1.25rem;
-    }
-
-    .eyebrow-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--pink-mid);
-    }
-
-    .welcome-heading {
+    .products-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 400;
-      font-size: clamp(2rem, 4.6vw, 3rem);
-      line-height: 1.18;
+      font-size: clamp(1.9rem, 4vw, 2.65rem);
+      letter-spacing: 0.06em;
       color: var(--ink-primary);
-      margin-bottom: 1.15rem;
-    }
-
-    .welcome-heading em {
-      font-style: italic;
-      color: var(--rose-deep);
-    }
-
-    .welcome-copy {
-      max-width: 46ch;
-      margin: 0 auto 2rem;
-      font-size: 1rem;
-      line-height: 1.75;
-      color: var(--ink-muted);
-      font-weight: 300;
+      margin-bottom: 0.85rem;
     }
 
     .lily-divider {
@@ -237,8 +189,8 @@
       align-items: center;
       justify-content: center;
       gap: 1rem;
-      margin: 0 auto 1.75rem;
-      max-width: 240px;
+      margin: 0 auto;
+      max-width: 220px;
     }
 
     .lily-divider::before,
@@ -249,17 +201,72 @@
       background: linear-gradient(90deg, transparent, var(--pink-mid), transparent);
     }
 
-    .status-pill {
-      display: inline-block;
-      padding: 0.6rem 1.4rem;
-      border-radius: 999px;
-      background: var(--bg-petal);
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+    }
+
+    .product-card {
+      background: var(--bg-surface);
       border: 1px solid var(--border-soft);
-      color: var(--rose-deep);
-      font-size: 0.82rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+      border-radius: 22px;
+      padding: 1.05rem 1.05rem 1.45rem;
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      text-align: center;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(184, 104, 130, 0.34);
+      box-shadow: 0 24px 54px rgba(184, 104, 130, 0.13);
+    }
+
+    .product-image {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.72) 0%, transparent 62%),
+        linear-gradient(145deg, #fdf1f5 0%, #f7dce5 100%);
+      border: 1px solid rgba(184, 104, 130, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.15rem;
+      overflow: hidden;
+    }
+
+    .product-image svg {
+      width: 58px;
+      height: 58px;
+      opacity: 0.32;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .product-card:hover .product-image svg {
+      transform: scale(1.06);
+      opacity: 0.45;
+    }
+
+    .product-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 500;
+      font-size: 1.38rem;
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+      color: var(--ink-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .product-price {
+      font-size: 0.96rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--rose-deep);
     }
 
     /* Footer */
@@ -279,8 +286,20 @@
       .lily-bg--top-right,
       .lily-bg--bottom-left,
       .header-inner,
-      .welcome-card {
+      .products-section {
         animation: none;
+      }
+
+      .product-card,
+      .product-image svg {
+        transition: none;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
       }
     }
 
@@ -298,7 +317,12 @@
       }
 
       .site-main {
-        padding: 3rem 1.15rem 3.5rem;
+        padding: 2.5rem 1.15rem 3.5rem;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+        gap: 1.35rem;
       }
     }
   </style>
@@ -422,30 +446,79 @@
     </div>
   </header>
 
-  <!-- Serene Welcome Section (Products to be added later) -->
+  <!-- Product Grid Section -->
   <main class="site-main">
-    <section class="welcome-card" aria-labelledby="welcome-title">
-      <div class="eyebrow">
-        <span class="eyebrow-dot" aria-hidden="true"></span>
-        <span>Botanical Makeup Atelier</span>
-        <span class="eyebrow-dot" aria-hidden="true"></span>
+    <section class="products-section" aria-labelledby="collection-title">
+      <div class="products-header">
+        <h2 class="products-title" id="collection-title">Our Collection</h2>
+        <div class="lily-divider" aria-hidden="true">
+          <svg width="24" height="24" viewBox="-90 -90 180 180">
+            <use href="#lily-blossom" />
+          </svg>
+        </div>
       </div>
 
-      <h2 class="welcome-heading" id="welcome-title">
-        Delicate color, <em>effortlessly</em> luminous.
-      </h2>
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="product-image" role="img" aria-label="Velvet Lip Gloss image placeholder">
+            <svg viewBox="-90 -90 180 180" aria-hidden="true">
+              <use href="#lily-blossom" />
+            </svg>
+          </div>
+          <h3 class="product-name">Velvet Lip Gloss</h3>
+          <p class="product-price">$24</p>
+        </article>
 
-      <p class="welcome-copy">
-        Welcome to Mar Beauty — a softly curated makeup house inspired by petal-light textures and timeless, everyday elegance. Our debut collection is currently in bloom.
-      </p>
+        <article class="product-card">
+          <div class="product-image" role="img" aria-label="Silk Liquid Blush image placeholder">
+            <svg viewBox="-90 -90 180 180" aria-hidden="true">
+              <use href="#lily-blossom" />
+            </svg>
+          </div>
+          <h3 class="product-name">Silk Liquid Blush</h3>
+          <p class="product-price">$28</p>
+        </article>
 
-      <div class="lily-divider" aria-hidden="true">
-        <svg width="26" height="26" viewBox="-90 -90 180 180">
-          <use href="#lily-blossom" />
-        </svg>
+        <article class="product-card">
+          <div class="product-image" role="img" aria-label="Dewy Skin Tint image placeholder">
+            <svg viewBox="-90 -90 180 180" aria-hidden="true">
+              <use href="#lily-blossom" />
+            </svg>
+          </div>
+          <h3 class="product-name">Dewy Skin Tint</h3>
+          <p class="product-price">$36</p>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image" role="img" aria-label="Satin Lip Liner image placeholder">
+            <svg viewBox="-90 -90 180 180" aria-hidden="true">
+              <use href="#lily-blossom" />
+            </svg>
+          </div>
+          <h3 class="product-name">Satin Lip Liner</h3>
+          <p class="product-price">$18</p>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image" role="img" aria-label="Luminous Highlighter image placeholder">
+            <svg viewBox="-90 -90 180 180" aria-hidden="true">
+              <use href="#lily-blossom" />
+            </svg>
+          </div>
+          <h3 class="product-name">Luminous Highlighter</h3>
+          <p class="product-price">$32</p>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image" role="img" aria-label="Rosewater Setting Mist image placeholder">
+            <svg viewBox="-90 -90 180 180" aria-hidden="true">
+              <use href="#lily-blossom" />
+            </svg>
+          </div>
+          <h3 class="product-name">Rosewater Setting Mist</h3>
+          <p class="product-price">$26</p>
+        </article>
       </div>
-
-      <span class="status-pill">Collection Coming Soon</span>
     </section>
   </main>
 
